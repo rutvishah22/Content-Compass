@@ -3,6 +3,7 @@ import re
 import json
 import logging
 from typing import Dict, Any, Optional
+import streamlit as st
 
 # Try both Google SDKs
 try:
@@ -23,8 +24,8 @@ logger = logging.getLogger("strategy_llm")
 # GEMINI ADAPTER
 # -----------------------------
 class GeminiAdapter:
-    def __init__(self, api_key_env: str = "GEMINI_API_KEY"):
-        self.api_key = os.getenv(api_key_env)
+    def __init__(self, api_key: str):
+        self.api_key = api_key
         self.logger = logger
 
         if not self.api_key:
@@ -36,10 +37,12 @@ class GeminiAdapter:
             )
 
         # Configure client
+        api_key = st.secrets["GEMINI_API_KEY"]
+
         if SDK_VARIANT == "google.genai":
-            self.client = genai_sdk.Client(api_key=self.api_key)
+            self.client = genai_sdk.Client(api_key=api_key)
         else:
-            genai_sdk.configure(api_key=self.api_key)
+            genai_sdk.configure(api_key=api_key)
             self.client = genai_sdk
 
         self.logger.info(f"GeminiAdapter initialized using: {SDK_VARIANT}")
