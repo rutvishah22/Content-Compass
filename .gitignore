@@ -1,0 +1,22 @@
+# Ignore environment variables
+.env
+*.env
+
+# Ignore config files (if ever created)
+config.py
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environment folders
+venv/
+.env/
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
